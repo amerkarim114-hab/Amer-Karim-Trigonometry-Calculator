@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim — Trigonometry Calculator</title>
+<style>
+:root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:26px 20px 8px;max-width:920px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+header p{color:var(--dim);margin:0;font-size:14px}
+main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:16px;margin:0 0 4px}
+.card .hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
+input,select{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:110px}
+select{width:auto}
+button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.out{margin-top:12px;font-size:15px}
+.out table{border-collapse:collapse;width:100%}
+.out td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.out td:first-child{color:var(--dim);width:42%}
+.err{color:#ff8a8a}
+footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Trigonometry Calculator</h1>
+  <p>Exact unit-circle values, general solutions of trig equations, wave parameters, inverse and double angles. Built for the Egyptian Thanawiya trigonometry course by Amer Karim.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1. Exact values and reference angle</h2>
+    <p class="hint">Any angle in degrees. Exact surd forms appear when the angle is a multiple of 30° or 45°.</p>
+    <div class="row">
+      <label>Angle (degrees)<input id="angDeg" type="number" value="135" step="any"></label>
+      <button id="btnExact">Evaluate</button>
+    </div>
+    <div class="out" id="outExact"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Solve a·f(bx + c) = d</h2>
+    <p class="hint">Choose the function, then the four numbers. Base solutions are the ones nearest zero; add whole periods to get the rest.</p>
+    <div class="row">
+      <label>Function
+        <select id="fn">
+          <option value="sin">sin</option>
+          <option value="cos">cos</option>
+          <option value="tan">tan</option>
+        </select>
+      </label>
+      <label>a<input id="sa" type="number" value="1" step="any"></label>
+      <label>b<input id="sb" type="number" value="1" step="any"></label>
+      <label>c<input id="sc" type="number" value="0" step="any"></label>
+      <label>d<input id="sd" type="number" value="0.5" step="any"></label>
+      <label>Range from (°)<input id="lo" type="number" value="0" step="any"></label>
+      <label>Range to (°)<input id="hi" type="number" value="360" step="any"></label>
+      <button id="btnSolve">Solve</button>
+    </div>
+    <div class="out" id="outSolve"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. Wave parameters of y = A·sin(Bx + C) + D</h2>
+    <p class="hint">Amplitude, period, frequency, phase shift and vertical shift. Use cos too: the formulas are the same.</p>
+    <div class="row">
+      <label>A<input id="wA" type="number" value="3" step="any"></label>
+      <label>B<input id="wB" type="number" value="2" step="any"></label>
+      <label>C<input id="wC" type="number" value="-0.7853981634" step="any"></label>
+      <label>D<input id="wD" type="number" value="1" step="any"></label>
+      <button id="btnWave">Compute</button>
+    </div>
+    <div class="out" id="outWave"></div>
+  </section>
+
+  <section class="card">
+    <h2>4. Inverse values and double angles</h2>
+    <p class="hint">Principal inverse values lie in −90° to 90° for sin and tan, and 0° to 180° for cos.</p>
+    <div class="row">
+      <label>Inverse
+        <select id="ifn">
+          <option value="sin">sin⁻¹</option>
+          <option value="cos">cos⁻¹</option>
+          <option value="tan">tan⁻¹</option>
+        </select>
+      </label>
+      <label>Value<input id="ix" type="number" value="0.5" step="any"></label>
+      <button id="btnInv">Evaluate</button>
+    </div>
+    <div class="out" id="outInv"></div>
+    <div class="row" style="margin-top:14px">
+      <label>sin θ<input id="ds" type="number" value="0.5" step="any"></label>
+      <label>cos θ<input id="dc" type="number" value="0.8660254038" step="any"></label>
+      <button id="btnDouble">Double angle</button>
+    </div>
+    <div class="out" id="outDouble"></div>
+  </section>
+</main>
+<footer>Amer Karim · trigonometry tool · values are exact where a surd form exists, otherwise rounded to 4 decimals.</footer>
+<script src="lib.js"></script>
+<script>
+function $(id){ return document.getElementById(id); }
+function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+function fmt(v, dp){
+  if (v === null || v === undefined || !isFinite(v)) return '—';
+  var d = (dp === undefined) ? 4 : dp;
+  var p = Math.pow(10, d);
+  var r = Math.round(v * p) / p;
+  if (Object.is(r, -0)) r = 0;
+  return String(r);
+}
+function table(el, pairs){
+  var h = '<table>';
+  for (var i = 0; i < pairs.length; i++) h += '<tr><td>' + pairs[i][0] + '</td><td>' + pairs[i][1] + '</td></tr>';
+  el.innerHTML = h + '</table>';
+}
+function fail(el, m){ el.innerHTML = '<span class="err">' + m + '</span>'; }
+
+$('btnExact').onclick = function(){
+  var a = num('angDeg');
+  if (!isFinite(a)) { fail($('outExact'), 'Enter an angle in degrees.'); return; }
+  var ex = TrigLib.exactTrig(a);
+  var r = TrigLib.referenceAngle(a);
+  var rows = [];
+  if (ex) {
+    rows.push(['sin ' + a + '°', ex.sin + ' &nbsp;(' + fmt(ex.sinNum) + ')']);
+    rows.push(['cos ' + a + '°', ex.cos + ' &nbsp;(' + fmt(ex.cosNum) + ')']);
+    rows.push(['tan ' + a + '°', ex.tan + (ex.tanNum === null ? ' &nbsp;(no value)' : ' &nbsp;(' + fmt(ex.tanNum) + ')')]);
+  } else {
+    rows.push(['sin ' + a + '°', fmt(Math.sin(a * Math.PI / 180))]);
+    rows.push(['cos ' + a + '°', fmt(Math.cos(a * Math.PI / 180))]);
+    rows.push(['tan ' + a + '°', fmt(Math.tan(a * Math.PI / 180))]);
+    rows.push(['Exact form', 'not a multiple of 30° or 45°']);
+  }
+  rows.push(['Quadrant', r.quadrant === 0 ? 'on an axis' : 'Q' + r.quadrant]);
+  rows.push(['Reference angle', fmt(r.reference, 4) + '°']);
+  table($('outExact'), rows);
+};
+
+$('btnSolve').onclick = function(){
+  var o = { fn: $('fn').value, a: num('sa'), b: num('sb'), c: num('sc'), d: num('sd') };
+  if (!isFinite(o.a) || !isFinite(o.b) || !isFinite(o.c) || !isFinite(o.d)) { fail($('outSolve'), 'Fill a, b, c and d with numbers.'); return; }
+  var s = TrigLib.solveEquation(o);
+  if (!s.ok) { fail($('outSolve'), s.reason); return; }
+  var rows = [];
+  rows.push(['Equation', o.a + '·' + o.fn + '(' + o.b + 'x + ' + o.c + ') = ' + o.d]);
+  rows.push(['Base solutions', s.basesDeg.map(function(v){ return fmt(v, 3) + '°'; }).join(' , ')]);
+  rows.push(['Base solutions (rad)', s.basesRad.map(function(v){ return fmt(v, 4); }).join(' , ')]);
+  rows.push(['Period', fmt(s.periodDeg, 3) + '° &nbsp;(' + fmt(s.periodRad, 4) + ' rad)']);
+  rows.push(['General solution', 'x = base + n·' + fmt(s.periodDeg, 3) + '°, n ∈ ℤ']);
+  var lo = num('lo'), hi = num('hi');
+  if (isFinite(lo) && isFinite(hi) && hi > lo) {
+    var inr = TrigLib.solutionsInRange(o, lo, hi);
+    rows.push(['In [' + lo + '°, ' + hi + '°]', (inr.ok && inr.count) ? inr.solutionsDeg.map(function(v){ return fmt(v, 3) + '°'; }).join(' , ') : 'no solution in this range']);
+  }
+  table($('outSolve'), rows);
+};
+
+$('btnWave').onclick = function(){
+  var A = num('wA'), B = num('wB'), C = num('wC'), D = num('wD');
+  if (!isFinite(A) || !isFinite(B) || !isFinite(C) || !isFinite(D)) { fail($('outWave'), 'Fill A, B, C and D with numbers.'); return; }
+  var w = TrigLib.waveParams(A, B, C, D);
+  if (!w.ok) { fail($('outWave'), w.reason); return; }
+  var rows = [];
+  rows.push(['Amplitude', fmt(w.amplitude, 4)]);
+  rows.push(['Period', fmt(w.periodRad, 4) + ' rad &nbsp;(' + fmt(w.periodDeg, 2) + '°)']);
+  rows.push(['Frequency', fmt(w.frequency, 4) + ' Hz (cycles per unit of x)']);
+  rows.push(['Phase shift', fmt(w.phaseShiftRad, 4) + ' rad &nbsp;(' + fmt(w.phaseShiftDeg, 2) + '°) ' + (w.phaseShiftRad >= 0 ? 'to the right' : 'to the left')]);
+  rows.push(['Vertical shift', fmt(w.verticalShift, 4)]);
+  rows.push(['Maximum', fmt(w.max, 4)]);
+  rows.push(['Minimum', fmt(w.min, 4)]);
+  table($('outWave'), rows);
+};
+
+$('btnInv').onclick = function(){
+  var fn = $('ifn').value, x = num('ix');
+  if (!isFinite(x)) { fail($('outInv'), 'Enter a value.'); return; }
+  var r = TrigLib.inverseTrig(fn, x);
+  if (!r.ok) { fail($('outInv'), r.reason); return; }
+  table($('outInv'), [
+    [fn + '⁻¹(' + x + ')', fmt(r.deg, 3) + '°'],
+    ['In radians', fmt(r.rad, 5)]
+  ]);
+};
+
+$('btnDouble').onclick = function(){
+  var s = num('ds'), c = num('dc');
+  if (!isFinite(s) || !isFinite(c)) { fail($('outDouble'), 'Enter sin θ and cos θ.'); return; }
+  var d = TrigLib.doubleAngle(s, c);
+  var rows = [
+    ['sin 2θ', fmt(d.sin2, 5)],
+    ['cos 2θ', fmt(d.cos2, 5)],
+    ['tan 2θ', d.tan2 === null ? 'undefined (cos 2θ = 0)' : fmt(d.tan2, 5)],
+    ['sin²θ + cos²θ', fmt(d.norm, 5)]
+  ];
+  if (Math.abs(d.norm - 1) > 1e-6) rows.push(['Check', 'sin²θ + cos²θ should be 1: this pair does not come from one angle']);
+  table($('outDouble'), rows);
+};
+</script>
+</body>
+</html>
