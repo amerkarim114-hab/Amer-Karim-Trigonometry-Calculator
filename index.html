@@ -150,7 +150,7 @@ $('btnSolve').onclick = function(){
   var s = TrigLib.solveEquation(o);
   if (!s.ok) { fail($('outSolve'), s.reason); return; }
   var rows = [];
-  rows.push(['Equation', o.a + '·' + o.fn + '(' + o.b + 'x + ' + o.c + ') = ' + o.d]);
+  rows.push(['Equation', o.a + '·' + o.fn + '(' + o.b + 'x ' + (o.c < 0 ? '− ' : '+ ') + Math.abs(o.c) + ') = ' + o.d]);
   rows.push(['Base solutions', s.basesDeg.map(function(v){ return fmt(v, 3) + '°'; }).join(' , ')]);
   rows.push(['Base solutions (rad)', s.basesRad.map(function(v){ return fmt(v, 4); }).join(' , ')]);
   rows.push(['Period', fmt(s.periodDeg, 3) + '° &nbsp;(' + fmt(s.periodRad, 4) + ' rad)']);
